@@ -54,3 +54,10 @@ implements.
 - `size()` — number of distinct stored words.
 - `words()` — all stored words, sorted lexicographically.
 - `wordsWithPrefix(prefix)` — stored words starting with `prefix`, sorted; `wordsWithPrefix('')` returns the whole set.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
